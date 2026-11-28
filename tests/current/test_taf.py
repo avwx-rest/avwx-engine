@@ -500,6 +500,62 @@ def test_rule_inherit() -> None:
         assert line.flight_rules == expected_rules[i]
 
 
+@pytest.mark.parametrize(
+    ("report", "rules", "vis"),
+    [
+        # Base line with no ceiling low enough for LIFR
+        (
+            "KJFK 010000Z 0100/0206 18010KT M1/4SM FG BKN250 FM011200 18010KT 6SM BR SCT010",
+            ("LIFR", "VFR"),
+            ("M1/4", "6"),
+        ),
+        (
+            "KJFK 010000Z 0100/0206 18010KT M1/4SM FG SKC FM011200 18010KT P6SM SKC",
+            ("LIFR", "VFR"),
+            ("M1/4", "P6"),
+        ),
+        # TEMPO and FM lines that report M1/4SM themselves
+        (
+            "KJFK 010000Z 0100/0206 18010KT P6SM SKC TEMPO 0102/0104 M1/4SM FG FM011200 18010KT M1/4SM FG BKN250",
+            ("VFR", "LIFR", "LIFR"),
+            ("P6", "M1/4", "M1/4"),
+        ),
+        # Lines without visibility inherit M1/4SM from the prevailing line
+        (
+            "KJFK 010000Z 0100/0206 18010KT M1/4SM FG BKN250 TEMPO 0102/0104 BKN250 BECMG 0105/0106 SCT250",
+            ("LIFR", "LIFR", "LIFR"),
+            ("M1/4", None, None),
+        ),
+        (
+            "KJFK 010000Z 0100/0206 18010KT M1/4SM FG BKN250 PROB30 0102/0104 FZFG",
+            ("LIFR", "LIFR"),
+            ("M1/4", None),
+        ),
+        # A TEMPO with its own visibility does not inherit M1/4SM
+        (
+            "KJFK 010000Z 0100/0206 18010KT M1/4SM FG BKN250 TEMPO 0102/0104 2SM BR",
+            ("LIFR", "IFR"),
+            ("M1/4", "2"),
+        ),
+    ],
+)
+def test_less_than_quarter_mile_is_lifr(report: str, rules: tuple[str, ...], vis: tuple[str | None, ...]) -> None:
+    """Test that M1/4SM has no single value but still makes a TAF line LIFR."""
+    data, units, _ = taf.parse(report[:4], report)
+    assert data is not None
+    assert units is not None
+    assert units.visibility == "sm"
+    assert len(data.forecast) == len(rules)
+    for line, rule, vis_repr in zip(data.forecast, rules, vis, strict=True):
+        assert line.flight_rules == rule
+        assert (line.visibility.repr if line.visibility else None) == vis_repr
+        if vis_repr == "M1/4":
+            assert line.visibility is not None
+            assert line.visibility.value is None
+            # The visibility must not have been read as wind
+            assert line.wind_speed is None or line.wind_speed.repr != "14"
+
+
 def test_parse_repeated_amd() -> None:
     """A TAF that repeats AMD after the station still parses its forecast."""
     report = "TAF AMD GMMH AMD 240850Z 2409/2424 05013KT 3000 BR BKN010 BECMG 2410/2412 6000 NSW NSC"

@@ -474,6 +474,21 @@ def test_get_flight_rules(vis: str | None, ceiling: tuple | None, rule: str) -> 
     assert static.core.FLIGHT_RULES[core.get_flight_rules(vis_num, cloud)] == rule
 
 
+@pytest.mark.parametrize("vis", ["M1/8", "M1/4", "M1/2", "M1"])
+@pytest.mark.parametrize("ceiling", [None, ["BKN", 250], ["SCT", 5]])
+def test_less_than_visibility_is_lifr(vis: str, ceiling: list | None) -> None:
+    """Test that "less than" visibility has no single value but is still LIFR.
+
+    The ceiling never lowers the result here, so LIFR has to come from the visibility.
+    """
+    vis_num = core.make_number(vis, m_minus=False)
+    assert vis_num is not None
+    assert vis_num.repr == vis
+    assert vis_num.value is None
+    cloud = structs.Cloud("", *ceiling) if ceiling else None
+    assert static.core.FLIGHT_RULES[core.get_flight_rules(vis_num, cloud)] == "LIFR"
+
+
 @pytest.mark.parametrize(
     ("clouds", "ceiling"),
     [

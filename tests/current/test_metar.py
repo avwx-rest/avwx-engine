@@ -410,3 +410,33 @@ def test_parse_keeps_values(
     assert (data.temperature.repr if data.temperature else None) == temp
     assert (data.dewpoint.repr if data.dewpoint else None) == dew
     assert data.sanitized == sanitized
+
+
+@pytest.mark.parametrize(
+    ("report", "wind"),
+    [
+        ("KJFK 010000Z 00000KT M1/4SM FG 15/15 A2992", "00"),
+        ("KJFK 010000Z AUTO 00000KT M1/4SM FG 15/15 A2992 RMK AO2", "00"),
+        ("KJFK 010000Z 00000KT M1/4SM FG SKC 15/15 A2992", "00"),
+        ("KJFK 010000Z 00000KT M1/4SM FG BKN250 15/15 A2992", "00"),
+        ("KJFK 010000Z 18010G20KT M1/4SM +SN FZFG BKN250 M02/M03 A2992", "10"),
+        ("KJFK 010000Z 18010KT M1/4SM R04R/1000FT FG SCT002 15/15 A2992", "10"),
+        ("KJFK 010000Z 00000KT <1/4SM FG BKN250 15/15 A2992", "00"),
+    ],
+)
+def test_less_than_quarter_mile_is_lifr(report: str, wind: str) -> None:
+    """Test that M1/4SM has no single value but still makes a METAR LIFR.
+
+    None of these ceilings are low enough for LIFR, so it has to come from the visibility.
+    """
+    data, units, _ = metar.parse(report[:4], report)
+    assert data is not None
+    assert units is not None
+    assert units.visibility == "sm"
+    assert data.visibility is not None
+    assert data.visibility.repr == "M1/4"
+    assert data.visibility.value is None
+    assert data.flight_rules == "LIFR"
+    # The visibility must not have been read as wind
+    assert data.wind_speed is not None
+    assert data.wind_speed.repr == wind
