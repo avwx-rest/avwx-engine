@@ -16,8 +16,6 @@ from avwx.parsing.sanitization.cleaners.cloud import separate_cloud_layers
 from avwx.parsing.sanitization.cleaners.wind import sanitize_wind
 from avwx.structs import Sanitization
 
-# M1/4SM, 1/16SM: fractional statute-mile visibility that would otherwise read as wind
-_FRACTION_VISIBILITY = re.compile(r"[MP]?\d{1,2}/\d{1,2}SM")
 # 23///, 04/, ///07: temperature or dewpoint missing, keep the slashes so it still parses
 _PARTIAL_TEMP_DEW = re.compile(r"M?\d{2}/+|/+M?\d{2}")
 
@@ -114,8 +112,6 @@ def sanitize_list_with(
                 replaced = item[:7]
                 wxdata[i] = replaced
                 sans.log(item, replaced)
-                continue
-            if _FRACTION_VISIBILITY.fullmatch(item):
                 continue
             possible_wind = sanitize_wind(item)
             if is_wind(possible_wind):
