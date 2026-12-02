@@ -216,7 +216,7 @@ def _parse_rvr_number(value: str) -> Number | None:
         return None
     if number is not None and prefix is not None:
         number.spoken = f"{prefix} {number.spoken}"
-        number.value = None
+        number.precise = False
     return number
 
 
