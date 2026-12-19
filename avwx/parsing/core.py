@@ -437,9 +437,8 @@ def get_visibility(data: list[str], units: Units) -> tuple[list[str], Number | N
             units.visibility = "m"
         # Vis statute miles but split Ex: 2 1/2SM
         elif len(data) > 1 and data[1].endswith("SM") and "/" in data[1] and item.isdigit():
-            vis1 = data.pop(0)  # 2
-            vis2 = data.pop(0).replace("SM", "")  # 1/2
-            visibility = str(int(vis1) * int(vis2[2]) + int(vis2[0])) + vis2[1:]  # 5/2
+            # make_fraction reads the last numerator digit as the fraction and the rest as whole miles
+            visibility = data.pop(0) + data.pop(0).replace("SM", "")  # 2 3/4 -> 23/4
             units.visibility = "sm"
     try:
         return data, make_number(visibility, m_minus=False)
@@ -545,8 +544,8 @@ def get_flight_rules(visibility: Number | None, ceiling: Cloud | None) -> int:
         vis = 0
     elif visibility.value is None:
         vis = 2
-    # Convert meters to miles
-    elif len(visibility.repr) == 4:
+    # Convert meters to miles. Fractions like 11/4 are already in miles
+    elif len(visibility.repr) == 4 and "/" not in visibility.repr:
         vis = (visibility.value or 0) * 0.000621371
     else:
         vis = visibility.value or 0

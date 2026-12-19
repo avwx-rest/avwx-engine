@@ -354,6 +354,9 @@ def test_get_wind_unreadable() -> None:
         (["M1/4SM", "1"], "sm", ("M1/4",)),
         (["1/2SM", "1"], "sm", ("1/2", 0.5)),
         (["2", "1/2SM", "1"], "sm", ("5/2", 2.5)),
+        (["1", "3/4SM", "1"], "sm", ("7/4", 1.75)),
+        (["2", "3/4SM", "1"], "sm", ("11/4", 2.75)),
+        (["10", "1/2SM", "1"], "sm", ("21/2", 10.5)),
         (["1000", "1"], "m", ("1000", 1000)),
         (["1000E", "1"], "m", ("1000", 1000)),
         (["1000NDV", "1"], "m", ("1000", 1000)),
@@ -472,6 +475,13 @@ def test_get_flight_rules(vis: str | None, ceiling: tuple | None, rule: str) -> 
     vis_num = core.make_number(vis, m_minus=False)
     cloud = structs.Cloud("", *ceiling) if ceiling else None
     assert static.core.FLIGHT_RULES[core.get_flight_rules(vis_num, cloud)] == rule
+
+
+@pytest.mark.parametrize(("vis", "rule"), [("3/4SM", "LIFR"), ("2 3/4SM", "IFR"), ("3 1/4SM", "MVFR"), ("5 1/2SM", "VFR")])
+def test_mixed_fraction_flight_rules(vis: str, rule: str) -> None:
+    """Test that a fraction with a four character repr is not taken for meters."""
+    _, vis_num = core.get_visibility(vis.split(), structs.Units.north_american())
+    assert static.core.FLIGHT_RULES[core.get_flight_rules(vis_num, None)] == rule
 
 
 @pytest.mark.parametrize("vis", ["M1/8", "M1/4", "M1/2", "M1"])
