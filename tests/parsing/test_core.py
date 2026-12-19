@@ -308,6 +308,9 @@ def test_get_station_and_time(wx: list[str], ret: list[str], station: str, time:
         (["VRB20G30KMH", "1"], "km/h", (("VRB",), ("20", 20), ("30", 30)), []),
         (["03015G21MPH", "1"], "mi/h", (("030", 30), ("15", 15), ("21", 21)), []),
         (["16006GP99KT", "1"], "kt", (("160", 160), ("06", 6), ("P99", None)), []),
+        (["09095G115KT", "1"], "kt", (("090", 90), ("95", 95), ("115", 115)), []),
+        (["090105G130KT", "1"], "kt", (("090", 90), ("105", 105), ("130", 130)), []),
+        (["VRB80G100KMH", "1"], "km/h", (("VRB",), ("80", 80), ("100", 100)), []),
     ],
 )
 def test_get_wind(wx: list[str], unit: str, wind: tuple[tuple], varv: list[tuple]) -> None:

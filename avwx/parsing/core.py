@@ -351,6 +351,9 @@ def separate_wind(text: str) -> tuple[str, str, str]:
         # 16006GP99KT ie gust greater than
         if "GP" in text:
             end += 1
+        # 09095G115KT ie gust of 100 or more
+        if text[end : end + 1].isdigit():
+            end += 1
         gust = text[start:end]
         text = text[:g_index] + text[end:]
     if text:
