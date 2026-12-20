@@ -1,0 +1,97 @@
+{
+    "created": "2026-01-02",
+    "data": {
+        "altimeter": {
+            "repr": "Q1006",
+            "spoken": "one zero zero six",
+            "value": 1006
+        },
+        "clouds": [
+            {
+                "base": 37,
+                "modifier": null,
+                "repr": "FEW037",
+                "top": null,
+                "type": "FEW"
+            },
+            {
+                "base": 40,
+                "modifier": null,
+                "repr": "BKN040",
+                "top": null,
+                "type": "BKN"
+            }
+        ],
+        "density_altitude": 290,
+        "dewpoint": {
+            "repr": "M05",
+            "spoken": "minus five",
+            "value": -5
+        },
+        "flight_rules": "VFR",
+        "other": [],
+        "pressure_altitude": 1630,
+        "raw": "LSZH 021120Z 32003KT 9999 FEW037 BKN040 01/M05 Q1006 NOSIG",
+        "relative_humidity": 0.6422933230023298,
+        "remarks": "NOSIG",
+        "remarks_info": {
+            "codes": [],
+            "dewpoint_decimal": null,
+            "maximum_temperature_24": null,
+            "maximum_temperature_6": null,
+            "minimum_temperature_24": null,
+            "minimum_temperature_6": null,
+            "precip_24_hours": null,
+            "precip_36_hours": null,
+            "precip_hourly": null,
+            "pressure_tendency": null,
+            "sea_level_pressure": null,
+            "snow_depth": null,
+            "sunshine_minutes": null,
+            "temperature_decimal": null
+        },
+        "runway_visibility": [],
+        "sanitized": "LSZH 021120Z 32003KT 9999 FEW037 BKN040 01/M05 Q1006 NOSIG",
+        "station": "LSZH",
+        "temperature": {
+            "repr": "01",
+            "spoken": "one",
+            "value": 1
+        },
+        "time": {
+            "dt": "2026-01-02T11:20:00+00:00",
+            "repr": "021120Z"
+        },
+        "visibility": {
+            "repr": "9999",
+            "spoken": "nine nine nine nine",
+            "value": 9999
+        },
+        "wind_direction": {
+            "repr": "320",
+            "spoken": "three two zero",
+            "value": 320
+        },
+        "wind_gust": null,
+        "wind_speed": {
+            "repr": "03",
+            "spoken": "three",
+            "value": 3
+        },
+        "wind_variable_direction": [],
+        "wx_codes": []
+    },
+    "icao": "LSZH",
+    "speech": "Winds three two zero at 3 knots. Visibility one zero kilometers. Few clouds at 3700ft. Broken layer at 4000ft. Temperature one degree Celsius. Dew point minus five degrees Celsius. Altimeter one zero zero six",
+    "summary": "Winds NW-320 at 3kt, Vis 10km, Temp 1\u00b0C, Dew -5\u00b0C, Alt 1006 hPa, Few clouds at 3700ft, Broken layer at 4000ft",
+    "translations": {
+        "altimeter": "1006 hPa (29.71 inHg)",
+        "clouds": "Few clouds at 3700ft, Broken layer at 4000ft - Reported AGL",
+        "dewpoint": "-5\u00b0C (23\u00b0F)",
+        "remarks": {},
+        "temperature": "1\u00b0C (34\u00b0F)",
+        "visibility": "10km (6.2sm)",
+        "wind": "NW-320 at 3kt",
+        "wx_codes": ""
+    }
+}

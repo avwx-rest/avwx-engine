@@ -29,6 +29,9 @@ def test_repr() -> None:
         ("1 2 3 A2992 Hi", ["1", "2", "3", "A2992"], "Hi"),
         ("1 2 Q0900 NOSIG", ["1", "2", "Q0900"], "NOSIG"),
         ("1 2 3 BLU+ Hello", ["1", "2", "3"], "BLU+ Hello"),
+        ("1 2 Q1007 BECMG NSW TEMPO BKN014", ["1", "2", "Q1007"], "BECMG NSW TEMPO BKN014"),
+        ("1 2 Q1013 TEMPO FM1500 TSRA", ["1", "2", "Q1013"], "TEMPO FM1500 TSRA"),
+        ("1 2 Q1007 RESHRA TEMPO SHRA", ["1", "2", "Q1007"], "RESHRA TEMPO SHRA"),
     ],
 )
 def test_get_remarks(raw: str, wx: list[str], rmk: str) -> None:
