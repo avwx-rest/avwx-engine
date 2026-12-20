@@ -55,6 +55,30 @@
             "dt": "2026-08-21T14:20:00+00:00",
             "repr": "211420Z"
         },
+        "trend": [
+            {
+                "at_time": null,
+                "clouds": [],
+                "end_time": null,
+                "other": [],
+                "raw": "TEMPO FM1500 TSRA",
+                "start_time": {
+                    "dt": "2026-08-21T15:00:00+00:00",
+                    "repr": "1500"
+                },
+                "type": "TEMPO",
+                "visibility": null,
+                "wind_direction": null,
+                "wind_gust": null,
+                "wind_speed": null,
+                "wx_codes": [
+                    {
+                        "repr": "TSRA",
+                        "value": "Thunderstorm Rain"
+                    }
+                ]
+            }
+        ],
         "visibility": {
             "repr": "9999",
             "spoken": "nine nine nine nine",

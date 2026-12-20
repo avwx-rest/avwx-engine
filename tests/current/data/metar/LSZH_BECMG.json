@@ -62,6 +62,46 @@
             "dt": "2026-01-02T23:20:00+00:00",
             "repr": "022320Z"
         },
+        "trend": [
+            {
+                "at_time": null,
+                "clouds": [],
+                "end_time": null,
+                "other": [
+                    "NSW"
+                ],
+                "raw": "BECMG NSW",
+                "start_time": null,
+                "type": "BECMG",
+                "visibility": null,
+                "wind_direction": null,
+                "wind_gust": null,
+                "wind_speed": null,
+                "wx_codes": []
+            },
+            {
+                "at_time": null,
+                "clouds": [
+                    {
+                        "base": 14,
+                        "modifier": null,
+                        "repr": "BKN014",
+                        "top": null,
+                        "type": "BKN"
+                    }
+                ],
+                "end_time": null,
+                "other": [],
+                "raw": "TEMPO BKN014",
+                "start_time": null,
+                "type": "TEMPO",
+                "visibility": null,
+                "wind_direction": null,
+                "wind_gust": null,
+                "wind_speed": null,
+                "wx_codes": []
+            }
+        ],
         "visibility": {
             "repr": "5000",
             "spoken": "five thousand",

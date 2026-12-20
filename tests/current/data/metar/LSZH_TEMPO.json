@@ -62,6 +62,27 @@
             "dt": "2026-05-11T04:20:00+00:00",
             "repr": "110420Z"
         },
+        "trend": [
+            {
+                "at_time": null,
+                "clouds": [],
+                "end_time": null,
+                "other": [],
+                "raw": "TEMPO SHRA",
+                "start_time": null,
+                "type": "TEMPO",
+                "visibility": null,
+                "wind_direction": null,
+                "wind_gust": null,
+                "wind_speed": null,
+                "wx_codes": [
+                    {
+                        "repr": "SHRA",
+                        "value": "Showers Rain"
+                    }
+                ]
+            }
+        ],
         "visibility": {
             "repr": "9999",
             "spoken": "nine nine nine nine",

@@ -84,6 +84,70 @@
             "dt": "2026-12-17T10:50:00+00:00",
             "repr": "171050Z"
         },
+        "trend": [
+            {
+                "at_time": null,
+                "clouds": [
+                    {
+                        "base": 2,
+                        "modifier": null,
+                        "repr": "BKN002",
+                        "top": null,
+                        "type": "BKN"
+                    }
+                ],
+                "end_time": null,
+                "other": [],
+                "raw": "TEMPO 1500 PRFG BKN002",
+                "start_time": null,
+                "type": "TEMPO",
+                "visibility": {
+                    "repr": "1500",
+                    "spoken": "one five hundred",
+                    "value": 1500
+                },
+                "wind_direction": null,
+                "wind_gust": null,
+                "wind_speed": null,
+                "wx_codes": [
+                    {
+                        "repr": "PRFG",
+                        "value": "Partial Fog"
+                    }
+                ]
+            },
+            {
+                "at_time": null,
+                "clouds": [
+                    {
+                        "base": 2,
+                        "modifier": null,
+                        "repr": "FEW002",
+                        "top": null,
+                        "type": "FEW"
+                    }
+                ],
+                "end_time": null,
+                "other": [
+                    "NSW"
+                ],
+                "raw": "BECMG FM1100 9999 NSW FEW002",
+                "start_time": {
+                    "dt": "2026-12-17T11:00:00+00:00",
+                    "repr": "1100"
+                },
+                "type": "BECMG",
+                "visibility": {
+                    "repr": "9999",
+                    "spoken": "nine nine nine nine",
+                    "value": 9999
+                },
+                "wind_direction": null,
+                "wind_gust": null,
+                "wind_speed": null,
+                "wx_codes": []
+            }
+        ],
         "visibility": {
             "repr": "0350",
             "spoken": "three five zero",

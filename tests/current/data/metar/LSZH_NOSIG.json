@@ -62,6 +62,22 @@
             "dt": "2026-01-02T11:20:00+00:00",
             "repr": "021120Z"
         },
+        "trend": [
+            {
+                "at_time": null,
+                "clouds": [],
+                "end_time": null,
+                "other": [],
+                "raw": "NOSIG",
+                "start_time": null,
+                "type": "NOSIG",
+                "visibility": null,
+                "wind_direction": null,
+                "wind_gust": null,
+                "wind_speed": null,
+                "wx_codes": []
+            }
+        ],
         "visibility": {
             "repr": "9999",
             "spoken": "nine nine nine nine",

@@ -47,6 +47,22 @@
             "dt": "2023-10-17T05:50:00+00:00",
             "repr": "170550Z"
         },
+        "trend": [
+            {
+                "at_time": null,
+                "clouds": [],
+                "end_time": null,
+                "other": [],
+                "raw": "NOSIG",
+                "start_time": null,
+                "type": "NOSIG",
+                "visibility": null,
+                "wind_direction": null,
+                "wind_gust": null,
+                "wind_speed": null,
+                "wx_codes": []
+            }
+        ],
         "visibility": {
             "repr": "9999",
             "spoken": "nine nine nine nine",

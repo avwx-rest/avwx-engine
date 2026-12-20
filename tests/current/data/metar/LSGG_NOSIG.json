@@ -47,6 +47,22 @@
             "dt": "2026-11-01T15:20:00+00:00",
             "repr": "011520Z"
         },
+        "trend": [
+            {
+                "at_time": null,
+                "clouds": [],
+                "end_time": null,
+                "other": [],
+                "raw": "NOSIG",
+                "start_time": null,
+                "type": "NOSIG",
+                "visibility": null,
+                "wind_direction": null,
+                "wind_gust": null,
+                "wind_speed": null,
+                "wx_codes": []
+            }
+        ],
         "visibility": {
             "repr": "CAVOK",
             "spoken": "ceiling and visibility ok",
