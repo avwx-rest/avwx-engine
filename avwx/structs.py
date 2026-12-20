@@ -244,6 +244,29 @@ class SharedData:
 
 
 @dataclass
+class MetarTrendData:
+    """One group of the two-hour TREND forecast at the end of a METAR.
+
+    Empty values mean that no change is forecast for that element. NOSIG groups
+    only have a type. NSW (no significant weather) and NSC (no significant cloud)
+    are found in other.
+    """
+
+    type: str
+    raw: str
+    start_time: Timestamp | None
+    end_time: Timestamp | None
+    at_time: Timestamp | None
+    wind_direction: Number | None
+    wind_speed: Number | None
+    wind_gust: Number | None
+    visibility: Number | None
+    wx_codes: list[Code]
+    clouds: list[Cloud]
+    other: list[str]
+
+
+@dataclass
 class MetarData(ReportData, SharedData):
     dewpoint: Number | None
     relative_humidity: float | None
@@ -253,6 +276,7 @@ class MetarData(ReportData, SharedData):
     wind_variable_direction: list[Number]
     density_altitude: int | None = None
     pressure_altitude: int | None = None
+    trend: list[MetarTrendData] = field(default_factory=list)
 
 
 @dataclass

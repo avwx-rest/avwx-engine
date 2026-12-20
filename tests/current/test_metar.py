@@ -4,7 +4,7 @@
 from __future__ import annotations
 
 from dataclasses import asdict
-from datetime import datetime
+from datetime import date, datetime, timezone
 
 # library
 import pytest
@@ -14,7 +14,7 @@ from avwx import static, structs
 from avwx.current import metar
 
 # tests
-from tests.util import assert_number, get_data
+from tests.util import assert_number, assert_timestamp, get_data
 
 
 def test_repr() -> None:
@@ -307,6 +307,166 @@ def test_parse_awos() -> None:
     assert isinstance(sans, structs.Sanitization)
     assert data.raw == report
     assert units.altimeter == "inHg"
+
+
+OBSERVED = datetime(2026, 12, 17, 10, 50, tzinfo=timezone.utc)
+
+
+def _trend(remarks: str, observed: datetime | None = OBSERVED) -> list[structs.MetarTrendData]:
+    """Parse the trend of a report observed at 171050Z."""
+    return metar.parse_trend(remarks, "LSZH", structs.Units.international(), observed)
+
+
+@pytest.mark.parametrize("remarks", ["", "RERA", "RMK AO2 SLP201", "BLU"])
+def test_parse_trend_missing(remarks: str) -> None:
+    """Test that remarks without a TREND return no groups."""
+    assert _trend(remarks) == []
+
+
+def test_parse_trend_nosig() -> None:
+    """Test that NOSIG is kept as a group, so it differs from a report without a TREND."""
+    (trend,) = _trend("NOSIG")
+    assert trend.type == "NOSIG"
+    assert trend.raw == "NOSIG"
+    assert trend.visibility is None
+    assert trend.clouds == []
+    assert trend.wx_codes == []
+    assert trend.other == []
+
+
+def test_parse_trend_elements() -> None:
+    """Test the weather elements of the report in issue #67."""
+    (trend,) = _trend("BECMG 3000 BR BKN006")
+    assert trend.type == "BECMG"
+    assert trend.raw == "BECMG 3000 BR BKN006"
+    assert_number(trend.visibility, "3000", 3000)
+    assert [code.repr for code in trend.wx_codes] == ["BR"]
+    assert [cloud.repr for cloud in trend.clouds] == ["BKN006"]
+    assert trend.wind_direction is None
+    assert trend.start_time is trend.end_time is trend.at_time is None
+
+
+def test_parse_trend_wind() -> None:
+    """Test a forecast wind change."""
+    (trend,) = _trend("TEMPO 25020G38KT")
+    assert_number(trend.wind_direction, "250", 250)
+    assert_number(trend.wind_speed, "20", 20)
+    assert_number(trend.wind_gust, "38", 38)
+
+
+def test_parse_trend_cavok() -> None:
+    """Test that CAVOK is read as the visibility, as in the main report."""
+    (trend,) = _trend("BECMG CAVOK")
+    assert_number(trend.visibility, "CAVOK", 9999, "ceiling and visibility ok")
+    assert trend.other == []
+
+
+@pytest.mark.parametrize("code", ["NSW", "NSC"])
+def test_parse_trend_end_of_weather(code: str) -> None:
+    """Test that codes ending the current weather or clouds are not dropped."""
+    (trend,) = _trend(f"BECMG {code}")
+    assert trend.other == [code]
+
+
+@pytest.mark.parametrize(
+    ("remarks", "raws"),
+    [
+        ("TEMPO 4000 BECMG SCT004", ["TEMPO 4000", "BECMG SCT004"]),
+        ("TEMPO 25020G38KT TEMPO FM1130 SHRA", ["TEMPO 25020G38KT", "TEMPO FM1130 SHRA"]),
+        # Recent weather comes before the trend
+        ("RESHRA TEMPO SHRA", ["TEMPO SHRA"]),
+        # Remarks after the trend are not part of it
+        ("BECMG BKN006 RMK TEMPO BKN014", ["BECMG BKN006"]),
+        # Older reports after the first one are not part of it
+        ("TEMPO BKN014 LSZH 250520Z 04011KT 9999 Q1018 NOSIG", ["TEMPO BKN014"]),
+    ],
+)
+def test_parse_trend_groups(remarks: str, raws: list[str]) -> None:
+    """Test where each group starts and ends."""
+    assert [trend.raw for trend in _trend(remarks)] == raws
+
+
+@pytest.mark.parametrize(
+    ("remarks", "start", "end", "at"),
+    [
+        ("BECMG FM1100 9999", "1100", "", ""),
+        ("BECMG TL1230 9999", "", "1230", ""),
+        ("TEMPO FM1100 TL1230 9999", "1100", "1230", ""),
+        ("BECMG AT1200 9999", "", "", "1200"),
+    ],
+)
+def test_parse_trend_times(remarks: str, start: str, end: str, at: str) -> None:
+    """Test the FM, TL, and AT time indicators."""
+    (trend,) = _trend(remarks)
+    for timestamp, text in ((trend.start_time, start), (trend.end_time, end), (trend.at_time, at)):
+        hour, minute = int(text[:2] or 0), int(text[2:] or 0)
+        assert_timestamp(timestamp, text, OBSERVED.replace(hour=hour, minute=minute))
+    assert_number(trend.visibility, "9999", 9999)
+
+
+@pytest.mark.parametrize(
+    ("text", "observed", "expected"),
+    [
+        (
+            "FM0030",
+            datetime(2026, 12, 31, 23, 50, tzinfo=timezone.utc),
+            datetime(2027, 1, 1, 0, 30, tzinfo=timezone.utc),
+        ),
+        (
+            "FM2400",
+            datetime(2026, 12, 31, 23, 50, tzinfo=timezone.utc),
+            datetime(2027, 1, 1, 0, 0, tzinfo=timezone.utc),
+        ),
+        # A start just before the observation stays on the same day
+        (
+            "FM1000",
+            datetime(2026, 12, 17, 10, 20, tzinfo=timezone.utc),
+            datetime(2026, 12, 17, 10, 0, tzinfo=timezone.utc),
+        ),
+        # The day is unknown without an observation time
+        ("FM1000", None, None),
+    ],
+)
+def test_parse_trend_time_day(text: str, observed: datetime | None, expected: datetime | None) -> None:
+    """Test that the day, which the TREND omits, comes from the observation time."""
+    (trend,) = _trend(f"TEMPO {text} SHRA", observed)
+    assert trend.start_time is not None
+    assert trend.start_time.repr == text[2:]
+    assert trend.start_time.dt == expected
+
+
+def test_parse_with_trend() -> None:
+    """Test that the trend is added without changing the observation or the remarks."""
+    report = "LSZH 250550Z 04011KT 9999 FEW014 OVC016 00/M03 Q1018 TEMPO 1500 BKN014"
+    data, _, _ = metar.parse("LSZH", report, date(2026, 12, 25))
+    assert data is not None
+    assert [trend.type for trend in data.trend] == ["TEMPO"]
+    assert data.remarks == "TEMPO 1500 BKN014"
+    assert_number(data.visibility, "9999", 9999)
+    assert [cloud.repr for cloud in data.clouds] == ["FEW014", "OVC016"]
+
+
+@pytest.mark.parametrize(
+    "trend", ["BECMG", "TEMPO FM//// //// ///", "BECMG FM9 12KT 3/ BKN", "TEMPO AT1200 AT1300 $$ X"]
+)
+def test_parse_unreadable_trend(trend: str) -> None:
+    """Test that a garbled trend does not stop or change the rest of the report."""
+    report = "LSZH 250550Z 04011KT 9999 FEW014 OVC016 00/M03 Q1018"
+    ref, ref_units, _ = metar.parse("LSZH", report)
+    data, units, _ = metar.parse("LSZH", f"{report} {trend}")
+    assert ref is not None
+    assert data is not None
+    assert data.trend[0].raw == trend
+    assert units == ref_units
+    for key in ("clouds", "flight_rules", "other", "temperature", "visibility", "wind_speed", "wx_codes"):
+        assert getattr(data, key) == getattr(ref, key)
+
+
+def test_trend_wind_unit_does_not_change_report_units() -> None:
+    """Test that a different unit in the trend leaves the units of the report alone."""
+    _, units, _ = metar.parse("LSZH", "LSZH 250550Z 04011KT 9999 00/M03 Q1018 TEMPO 04010MPS")
+    assert units is not None
+    assert units.wind_speed == "kt"
 
 
 @pytest.mark.parametrize(("ref", "icao", "issued"), get_data(__file__, "metar"))
