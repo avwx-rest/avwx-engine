@@ -1,0 +1,188 @@
+{
+    "created": "2026-12-17",
+    "data": {
+        "altimeter": {
+            "repr": "Q1018",
+            "spoken": "one zero one eight",
+            "value": 1018
+        },
+        "clouds": [
+            {
+                "base": 1,
+                "modifier": null,
+                "repr": "VV001",
+                "top": null,
+                "type": "VV"
+            }
+        ],
+        "density_altitude": 288,
+        "dewpoint": {
+            "repr": "04",
+            "spoken": "four",
+            "value": 4
+        },
+        "flight_rules": "LIFR",
+        "other": [],
+        "pressure_altitude": 1269,
+        "raw": "LSGG 171050Z AUTO VRB03KT 0350 R04/0600N R22/0450N FG VV001 04/04 Q1018 TEMPO 1500 PRFG BKN002 BECMG FM1100 9999 NSW FEW002",
+        "relative_humidity": 1.0,
+        "remarks": "TEMPO 1500 PRFG BKN002 BECMG FM1100 9999 NSW FEW002",
+        "remarks_info": {
+            "codes": [],
+            "dewpoint_decimal": null,
+            "maximum_temperature_24": null,
+            "maximum_temperature_6": null,
+            "minimum_temperature_24": null,
+            "minimum_temperature_6": null,
+            "precip_24_hours": null,
+            "precip_36_hours": null,
+            "precip_hourly": null,
+            "pressure_tendency": null,
+            "sea_level_pressure": null,
+            "snow_depth": null,
+            "sunshine_minutes": null,
+            "temperature_decimal": null
+        },
+        "runway_visibility": [
+            {
+                "repr": "R04/0600N",
+                "runway": "04",
+                "trend": {
+                    "repr": "N",
+                    "value": "no change"
+                },
+                "variable_visibility": [],
+                "visibility": {
+                    "repr": "0600",
+                    "spoken": "six hundred",
+                    "value": 600
+                }
+            },
+            {
+                "repr": "R22/0450N",
+                "runway": "22",
+                "trend": {
+                    "repr": "N",
+                    "value": "no change"
+                },
+                "variable_visibility": [],
+                "visibility": {
+                    "repr": "0450",
+                    "spoken": "four five zero",
+                    "value": 450
+                }
+            }
+        ],
+        "sanitized": "LSGG 171050Z VRB03KT 0350 R04/0600N R22/0450N FG VV001 04/04 Q1018 TEMPO 1500 PRFG BKN002 BECMG FM1100 9999 NSW FEW002",
+        "station": "LSGG",
+        "temperature": {
+            "repr": "04",
+            "spoken": "four",
+            "value": 4
+        },
+        "time": {
+            "dt": "2026-12-17T10:50:00+00:00",
+            "repr": "171050Z"
+        },
+        "trend": [
+            {
+                "at_time": null,
+                "clouds": [
+                    {
+                        "base": 2,
+                        "modifier": null,
+                        "repr": "BKN002",
+                        "top": null,
+                        "type": "BKN"
+                    }
+                ],
+                "end_time": null,
+                "other": [],
+                "raw": "TEMPO 1500 PRFG BKN002",
+                "start_time": null,
+                "type": "TEMPO",
+                "visibility": {
+                    "repr": "1500",
+                    "spoken": "one five hundred",
+                    "value": 1500
+                },
+                "wind_direction": null,
+                "wind_gust": null,
+                "wind_speed": null,
+                "wx_codes": [
+                    {
+                        "repr": "PRFG",
+                        "value": "Partial Fog"
+                    }
+                ]
+            },
+            {
+                "at_time": null,
+                "clouds": [
+                    {
+                        "base": 2,
+                        "modifier": null,
+                        "repr": "FEW002",
+                        "top": null,
+                        "type": "FEW"
+                    }
+                ],
+                "end_time": null,
+                "other": [
+                    "NSW"
+                ],
+                "raw": "BECMG FM1100 9999 NSW FEW002",
+                "start_time": {
+                    "dt": "2026-12-17T11:00:00+00:00",
+                    "repr": "1100"
+                },
+                "type": "BECMG",
+                "visibility": {
+                    "repr": "9999",
+                    "spoken": "nine nine nine nine",
+                    "value": 9999
+                },
+                "wind_direction": null,
+                "wind_gust": null,
+                "wind_speed": null,
+                "wx_codes": []
+            }
+        ],
+        "visibility": {
+            "repr": "0350",
+            "spoken": "three five zero",
+            "value": 350
+        },
+        "wind_direction": {
+            "repr": "VRB",
+            "spoken": "variable",
+            "value": null
+        },
+        "wind_gust": null,
+        "wind_speed": {
+            "repr": "03",
+            "spoken": "three",
+            "value": 3
+        },
+        "wind_variable_direction": [],
+        "wx_codes": [
+            {
+                "repr": "FG",
+                "value": "Fog"
+            }
+        ]
+    },
+    "icao": "LSGG",
+    "speech": "Winds Variable at 3 knots. Visibility point three kilometers. Vertical visibility up to 100ft. Fog. Temperature four degrees Celsius. Dew point four degrees Celsius. Altimeter one zero one eight",
+    "summary": "Winds Variable at 3kt, Vis 0.3km, Temp 4\u00b0C, Dew 4\u00b0C, Alt 1018 hPa, Fog, Vertical visibility up to 100ft",
+    "translations": {
+        "altimeter": "1018 hPa (30.06 inHg)",
+        "clouds": "Vertical visibility up to 100ft - Reported AGL",
+        "dewpoint": "4\u00b0C (39\u00b0F)",
+        "remarks": {},
+        "temperature": "4\u00b0C (39\u00b0F)",
+        "visibility": "0.3km (0.2sm)",
+        "wind": "Variable at 3kt",
+        "wx_codes": "Fog"
+    }
+}

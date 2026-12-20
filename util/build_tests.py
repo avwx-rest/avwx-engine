@@ -33,10 +33,13 @@ def save(data: dict, path: Path) -> None:
     json.dump(data, path.open("w"), indent=4, sort_keys=True, default=_default)
 
 
-def make_metar_test(station: str) -> dict:
-    """Build METAR test file for station."""
+def make_metar_test(station: str, report: str | None = None, issued: date | None = None) -> dict:
+    """Build METAR test file for station. Fetches the current report unless one is given."""
     m = avwx.Metar(station)
-    m.update()
+    if report:
+        m.parse(report, issued=issued)
+    else:
+        m.update()
     return {
         "data": asdict(m.data),
         "translations": asdict(m.translations),

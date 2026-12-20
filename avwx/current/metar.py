@@ -9,7 +9,9 @@ next report is issued.
 # stdlib
 from __future__ import annotations
 
+import re
 from contextlib import suppress
+from copy import copy
 from datetime import date, datetime, timedelta, timezone
 
 # module
@@ -19,16 +21,18 @@ from avwx.parsing.sanitization.metar import clean_metar_list, clean_metar_string
 from avwx.parsing.translate.metar import translate_metar
 from avwx.service import Noaa
 from avwx.static.core import FLIGHT_RULES
-from avwx.static.metar import METAR_RMK
+from avwx.static.metar import METAR_RMK, METAR_TREND
 from avwx.station import uses_na_format, valid_station
 from avwx.structs import (
     Code,
     MetarData,
     MetarTrans,
+    MetarTrendData,
     Number,
     RemarksData,
     RunwayVisibility,
     Sanitization,
+    Timestamp,
     Units,
 )
 
@@ -354,6 +358,77 @@ def get_relative_humidity(
     return core.relative_humidity(temp.value, dew.value, units.temperature)
 
 
+def _split_trend(remarks_str: str, station: str | None) -> list[list[str]]:
+    """Return the elements of each TREND group found in the remarks."""
+    groups: list[list[str]] = []
+    for item in remarks_str.split():
+        # Some sources append older reports, which start with the station again
+        if item in ("RMK", station):
+            break
+        if item in METAR_TREND:
+            groups.append([item])
+        elif groups:
+            groups[-1].append(item)
+    return groups
+
+
+# FM1030, TL1130, AT1100
+_TREND_TIME_PATTERN = re.compile(r"(FM|TL|AT)(\d{4})")
+
+
+def _make_trend_time(text: str, observed: datetime | None) -> Timestamp | None:
+    """Return a Timestamp for an hhmm string using the day of the observation."""
+    if observed is None:
+        return Timestamp(text, None)
+    time = core.make_timestamp(text, time_only=True, target_date=observed.date())
+    # 0030 in a report from 2350 is the next day
+    if time and time.dt and observed - time.dt > timedelta(hours=12):
+        time.dt += timedelta(days=1)
+    return time
+
+
+def _parse_trend_group(group: list[str], units: Units, observed: datetime | None) -> MetarTrendData:
+    """Parse the elements of a single TREND group."""
+    trend_type, *data = group
+    times: dict[str, Timestamp | None] = {}
+    while data and (match := _TREND_TIME_PATTERN.fullmatch(data[0])):
+        times[match[1]] = _make_trend_time(match[2], observed)
+        data.pop(0)
+    data, wind_direction, wind_speed, wind_gust, _ = core.get_wind(data, units)
+    if "CAVOK" in data:
+        visibility = core.make_number("CAVOK")
+        data.remove("CAVOK")
+    else:
+        data, visibility = core.get_visibility(data, units)
+    data, clouds = core.get_clouds(data)
+    other, wx_codes = get_wx_codes(data)
+    return MetarTrendData(
+        type=trend_type,
+        raw=" ".join(group),
+        start_time=times.get("FM"),
+        end_time=times.get("TL"),
+        at_time=times.get("AT"),
+        wind_direction=wind_direction,
+        wind_speed=wind_speed,
+        wind_gust=wind_gust,
+        visibility=visibility,
+        wx_codes=wx_codes,
+        clouds=clouds,
+        other=other,
+    )
+
+
+def parse_trend(
+    remarks_str: str, station: str | None, units: Units, observed: datetime | None = None
+) -> list[MetarTrendData]:
+    """Parse the TREND forecast groups found in the remarks.
+
+    The observation time is used to find the day of the FM, TL, and AT times.
+    """
+    # Copied because the wind and visibility parsers update the report units
+    return [_parse_trend_group(group, copy(units), observed) for group in _split_trend(remarks_str, station)]
+
+
 def sanitize(report: str) -> tuple[str, str, list[str], Sanitization]:
     """Return a sanitized report, remarks, and elements ready for parsing."""
     sans = Sanitization()
@@ -457,6 +532,8 @@ def parse_in(report: str, issued: date | None = None) -> tuple[MetarData, Units,
     other, wx_codes = get_wx_codes(data)
     remarks_info = remarks.parse(remarks_str)
     humidity = get_relative_humidity(temperature, dewpoint, remarks_info, units)
+    timestamp = core.make_timestamp(time, target_date=issued)
+    trend = parse_trend(remarks_str, station, units, timestamp.dt if timestamp else None)
     struct = MetarData(
         altimeter=altimeter,
         clouds=clouds,
@@ -471,7 +548,8 @@ def parse_in(report: str, issued: date | None = None) -> tuple[MetarData, Units,
         sanitized=sanitized,
         station=station,
         temperature=temperature,
-        time=core.make_timestamp(time, target_date=issued),
+        time=timestamp,
+        trend=trend,
         visibility=visibility,
         wind_direction=wind_direction,
         wind_gust=wind_gust,

@@ -1,0 +1,98 @@
+{
+    "created": "2026-11-01",
+    "data": {
+        "altimeter": {
+            "repr": "Q1022",
+            "spoken": "one zero two two",
+            "value": 1022
+        },
+        "clouds": [],
+        "density_altitude": 890,
+        "dewpoint": {
+            "repr": "00",
+            "spoken": "zero",
+            "value": 0
+        },
+        "flight_rules": "VFR",
+        "other": [],
+        "pressure_altitude": 1151,
+        "raw": "LSGG 011520Z 04018KT CAVOK 10/00 Q1022 NOSIG",
+        "relative_humidity": 0.49805666657964487,
+        "remarks": "NOSIG",
+        "remarks_info": {
+            "codes": [],
+            "dewpoint_decimal": null,
+            "maximum_temperature_24": null,
+            "maximum_temperature_6": null,
+            "minimum_temperature_24": null,
+            "minimum_temperature_6": null,
+            "precip_24_hours": null,
+            "precip_36_hours": null,
+            "precip_hourly": null,
+            "pressure_tendency": null,
+            "sea_level_pressure": null,
+            "snow_depth": null,
+            "sunshine_minutes": null,
+            "temperature_decimal": null
+        },
+        "runway_visibility": [],
+        "sanitized": "LSGG 011520Z 04018KT CAVOK 10/00 Q1022 NOSIG",
+        "station": "LSGG",
+        "temperature": {
+            "repr": "10",
+            "spoken": "one zero",
+            "value": 10
+        },
+        "time": {
+            "dt": "2026-11-01T15:20:00+00:00",
+            "repr": "011520Z"
+        },
+        "trend": [
+            {
+                "at_time": null,
+                "clouds": [],
+                "end_time": null,
+                "other": [],
+                "raw": "NOSIG",
+                "start_time": null,
+                "type": "NOSIG",
+                "visibility": null,
+                "wind_direction": null,
+                "wind_gust": null,
+                "wind_speed": null,
+                "wx_codes": []
+            }
+        ],
+        "visibility": {
+            "repr": "CAVOK",
+            "spoken": "ceiling and visibility ok",
+            "value": 9999
+        },
+        "wind_direction": {
+            "repr": "040",
+            "spoken": "zero four zero",
+            "value": 40
+        },
+        "wind_gust": null,
+        "wind_speed": {
+            "repr": "18",
+            "spoken": "one eight",
+            "value": 18
+        },
+        "wind_variable_direction": [],
+        "wx_codes": []
+    },
+    "icao": "LSGG",
+    "speech": "Winds zero four zero at 18 knots. Visibility one zero kilometers. Sky clear. Temperature one zero degrees Celsius. Dew point zero degrees Celsius. Altimeter one zero two two",
+    "summary": "Winds NE-040 at 18kt, Vis 10km, Temp 10\u00b0C, Dew 0\u00b0C, Alt 1022 hPa, Sky clear",
+    "translations": {
+        "altimeter": "1022 hPa (30.18 inHg)",
+        "clouds": "Sky clear",
+        "dewpoint": "0\u00b0C (32\u00b0F)",
+        "remarks": {},
+        "temperature": "10\u00b0C (50\u00b0F)",
+        "visibility": "10km (6.2sm)",
+        "wind": "NE-040 at 18kt",
+        "wx_codes": ""
+    }
+}

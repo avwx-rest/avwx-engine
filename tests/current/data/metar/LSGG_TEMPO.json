@@ -1,0 +1,114 @@
+{
+    "created": "2026-08-21",
+    "data": {
+        "altimeter": {
+            "repr": "Q1013",
+            "spoken": "one zero one three",
+            "value": 1013
+        },
+        "clouds": [
+            {
+                "base": 29,
+                "modifier": null,
+                "repr": "FEW029",
+                "top": null,
+                "type": "FEW"
+            }
+        ],
+        "density_altitude": 2356,
+        "dewpoint": {
+            "repr": "13",
+            "spoken": "one three",
+            "value": 13
+        },
+        "flight_rules": "VFR",
+        "other": [],
+        "pressure_altitude": 1417,
+        "raw": "LSGG 211420Z AUTO VRB03KT 9999 FEW029 20/13 Q1013 TEMPO FM1500 TSRA",
+        "relative_humidity": 0.6404265021107076,
+        "remarks": "TEMPO FM1500 TSRA",
+        "remarks_info": {
+            "codes": [],
+            "dewpoint_decimal": null,
+            "maximum_temperature_24": null,
+            "maximum_temperature_6": null,
+            "minimum_temperature_24": null,
+            "minimum_temperature_6": null,
+            "precip_24_hours": null,
+            "precip_36_hours": null,
+            "precip_hourly": null,
+            "pressure_tendency": null,
+            "sea_level_pressure": null,
+            "snow_depth": null,
+            "sunshine_minutes": null,
+            "temperature_decimal": null
+        },
+        "runway_visibility": [],
+        "sanitized": "LSGG 211420Z VRB03KT 9999 FEW029 20/13 Q1013 TEMPO FM1500 TSRA",
+        "station": "LSGG",
+        "temperature": {
+            "repr": "20",
+            "spoken": "two zero",
+            "value": 20
+        },
+        "time": {
+            "dt": "2026-08-21T14:20:00+00:00",
+            "repr": "211420Z"
+        },
+        "trend": [
+            {
+                "at_time": null,
+                "clouds": [],
+                "end_time": null,
+                "other": [],
+                "raw": "TEMPO FM1500 TSRA",
+                "start_time": {
+                    "dt": "2026-08-21T15:00:00+00:00",
+                    "repr": "1500"
+                },
+                "type": "TEMPO",
+                "visibility": null,
+                "wind_direction": null,
+                "wind_gust": null,
+                "wind_speed": null,
+                "wx_codes": [
+                    {
+                        "repr": "TSRA",
+                        "value": "Thunderstorm Rain"
+                    }
+                ]
+            }
+        ],
+        "visibility": {
+            "repr": "9999",
+            "spoken": "nine nine nine nine",
+            "value": 9999
+        },
+        "wind_direction": {
+            "repr": "VRB",
+            "spoken": "variable",
+            "value": null
+        },
+        "wind_gust": null,
+        "wind_speed": {
+            "repr": "03",
+            "spoken": "three",
+            "value": 3
+        },
+        "wind_variable_direction": [],
+        "wx_codes": []
+    },
+    "icao": "LSGG",
+    "speech": "Winds Variable at 3 knots. Visibility one zero kilometers. Few clouds at 2900ft. Temperature two zero degrees Celsius. Dew point one three degrees Celsius. Altimeter one zero one three",
+    "summary": "Winds Variable at 3kt, Vis 10km, Temp 20\u00b0C, Dew 13\u00b0C, Alt 1013 hPa, Few clouds at 2900ft",
+    "translations": {
+        "altimeter": "1013 hPa (29.91 inHg)",
+        "clouds": "Few clouds at 2900ft - Reported AGL",
+        "dewpoint": "13\u00b0C (55\u00b0F)",
+        "remarks": {},
+        "temperature": "20\u00b0C (68\u00b0F)",
+        "visibility": "10km (6.2sm)",
+        "wind": "Variable at 3kt",
+        "wx_codes": ""
+    }
+}

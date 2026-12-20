@@ -22,3 +22,6 @@ METAR_RMK = [
     " CHECK",
 ]
 """Strings signifying the start of the remarks section of a METAR"""
+
+METAR_TREND = ["NOSIG", "BECMG", "TEMPO"]
+"""Strings signifying the start of a TREND forecast group in a METAR"""

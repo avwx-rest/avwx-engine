@@ -1,0 +1,146 @@
+{
+    "created": "2026-01-02",
+    "data": {
+        "altimeter": {
+            "repr": "Q1007",
+            "spoken": "one zero zero seven",
+            "value": 1007
+        },
+        "clouds": [
+            {
+                "base": 7,
+                "modifier": null,
+                "repr": "SCT007",
+                "top": null,
+                "type": "SCT"
+            },
+            {
+                "base": 12,
+                "modifier": null,
+                "repr": "BKN012",
+                "top": null,
+                "type": "BKN"
+            }
+        ],
+        "density_altitude": 140,
+        "dewpoint": {
+            "repr": "M01",
+            "spoken": "minus one",
+            "value": -1
+        },
+        "flight_rules": "MVFR",
+        "other": [],
+        "pressure_altitude": 1600,
+        "raw": "LSZH 022320Z AUTO 30008KT 5000 -SN BR SCT007 BKN012 M00/M01 Q1007 BECMG NSW TEMPO BKN014",
+        "relative_humidity": 0.9297254240529413,
+        "remarks": "BECMG NSW TEMPO BKN014",
+        "remarks_info": {
+            "codes": [],
+            "dewpoint_decimal": null,
+            "maximum_temperature_24": null,
+            "maximum_temperature_6": null,
+            "minimum_temperature_24": null,
+            "minimum_temperature_6": null,
+            "precip_24_hours": null,
+            "precip_36_hours": null,
+            "precip_hourly": null,
+            "pressure_tendency": null,
+            "sea_level_pressure": null,
+            "snow_depth": null,
+            "sunshine_minutes": null,
+            "temperature_decimal": null
+        },
+        "runway_visibility": [],
+        "sanitized": "LSZH 022320Z 30008KT 5000 -SN BR SCT007 BKN012 M00/M01 Q1007 BECMG NSW TEMPO BKN014",
+        "station": "LSZH",
+        "temperature": {
+            "repr": "M00",
+            "spoken": "zero",
+            "value": 0
+        },
+        "time": {
+            "dt": "2026-01-02T23:20:00+00:00",
+            "repr": "022320Z"
+        },
+        "trend": [
+            {
+                "at_time": null,
+                "clouds": [],
+                "end_time": null,
+                "other": [
+                    "NSW"
+                ],
+                "raw": "BECMG NSW",
+                "start_time": null,
+                "type": "BECMG",
+                "visibility": null,
+                "wind_direction": null,
+                "wind_gust": null,
+                "wind_speed": null,
+                "wx_codes": []
+            },
+            {
+                "at_time": null,
+                "clouds": [
+                    {
+                        "base": 14,
+                        "modifier": null,
+                        "repr": "BKN014",
+                        "top": null,
+                        "type": "BKN"
+                    }
+                ],
+                "end_time": null,
+                "other": [],
+                "raw": "TEMPO BKN014",
+                "start_time": null,
+                "type": "TEMPO",
+                "visibility": null,
+                "wind_direction": null,
+                "wind_gust": null,
+                "wind_speed": null,
+                "wx_codes": []
+            }
+        ],
+        "visibility": {
+            "repr": "5000",
+            "spoken": "five thousand",
+            "value": 5000
+        },
+        "wind_direction": {
+            "repr": "300",
+            "spoken": "three zero zero",
+            "value": 300
+        },
+        "wind_gust": null,
+        "wind_speed": {
+            "repr": "08",
+            "spoken": "eight",
+            "value": 8
+        },
+        "wind_variable_direction": [],
+        "wx_codes": [
+            {
+                "repr": "-SN",
+                "value": "Light Snow"
+            },
+            {
+                "repr": "BR",
+                "value": "Mist"
+            }
+        ]
+    },
+    "icao": "LSZH",
+    "speech": "Winds three zero zero at 8 knots. Visibility five kilometers. Scattered clouds at 700ft. Broken layer at 1200ft. Light Snow. Mist. Temperature zero degrees Celsius. Dew point minus one degree Celsius. Altimeter one zero zero seven",
+    "summary": "Winds WNW-300 at 8kt, Vis 5km, Temp 0\u00b0C, Dew -1\u00b0C, Alt 1007 hPa, Light Snow, Mist, Scattered clouds at 700ft, Broken layer at 1200ft",
+    "translations": {
+        "altimeter": "1007 hPa (29.74 inHg)",
+        "clouds": "Scattered clouds at 700ft, Broken layer at 1200ft - Reported AGL",
+        "dewpoint": "-1\u00b0C (30\u00b0F)",
+        "remarks": {},
+        "temperature": "0\u00b0C (32\u00b0F)",
+        "visibility": "5km (3.1sm)",
+        "wind": "WNW-300 at 8kt",
+        "wx_codes": "Light Snow, Mist"
+    }
+}

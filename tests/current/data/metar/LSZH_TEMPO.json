@@ -1,0 +1,123 @@
+{
+    "created": "2026-05-11",
+    "data": {
+        "altimeter": {
+            "repr": "Q1007",
+            "spoken": "one zero zero seven",
+            "value": 1007
+        },
+        "clouds": [
+            {
+                "base": 15,
+                "modifier": null,
+                "repr": "FEW015",
+                "top": null,
+                "type": "FEW"
+            },
+            {
+                "base": 55,
+                "modifier": null,
+                "repr": "BKN055",
+                "top": null,
+                "type": "BKN"
+            }
+        ],
+        "density_altitude": 1700,
+        "dewpoint": {
+            "repr": "10",
+            "spoken": "one zero",
+            "value": 10
+        },
+        "flight_rules": "VFR",
+        "other": [],
+        "pressure_altitude": 1600,
+        "raw": "LSZH 110420Z 22006KT 9999 -SHRA FEW015 BKN055 13/10 Q1007 RESHRA TEMPO SHRA",
+        "relative_humidity": 0.8199481803324667,
+        "remarks": "RESHRA TEMPO SHRA",
+        "remarks_info": {
+            "codes": [],
+            "dewpoint_decimal": null,
+            "maximum_temperature_24": null,
+            "maximum_temperature_6": null,
+            "minimum_temperature_24": null,
+            "minimum_temperature_6": null,
+            "precip_24_hours": null,
+            "precip_36_hours": null,
+            "precip_hourly": null,
+            "pressure_tendency": null,
+            "sea_level_pressure": null,
+            "snow_depth": null,
+            "sunshine_minutes": null,
+            "temperature_decimal": null
+        },
+        "runway_visibility": [],
+        "sanitized": "LSZH 110420Z 22006KT 9999 -SHRA FEW015 BKN055 13/10 Q1007 RESHRA TEMPO SHRA",
+        "station": "LSZH",
+        "temperature": {
+            "repr": "13",
+            "spoken": "one three",
+            "value": 13
+        },
+        "time": {
+            "dt": "2026-05-11T04:20:00+00:00",
+            "repr": "110420Z"
+        },
+        "trend": [
+            {
+                "at_time": null,
+                "clouds": [],
+                "end_time": null,
+                "other": [],
+                "raw": "TEMPO SHRA",
+                "start_time": null,
+                "type": "TEMPO",
+                "visibility": null,
+                "wind_direction": null,
+                "wind_gust": null,
+                "wind_speed": null,
+                "wx_codes": [
+                    {
+                        "repr": "SHRA",
+                        "value": "Showers Rain"
+                    }
+                ]
+            }
+        ],
+        "visibility": {
+            "repr": "9999",
+            "spoken": "nine nine nine nine",
+            "value": 9999
+        },
+        "wind_direction": {
+            "repr": "220",
+            "spoken": "two two zero",
+            "value": 220
+        },
+        "wind_gust": null,
+        "wind_speed": {
+            "repr": "06",
+            "spoken": "six",
+            "value": 6
+        },
+        "wind_variable_direction": [],
+        "wx_codes": [
+            {
+                "repr": "-SHRA",
+                "value": "Light Showers Rain"
+            }
+        ]
+    },
+    "icao": "LSZH",
+    "speech": "Winds two two zero at 6 knots. Visibility one zero kilometers. Few clouds at 1500ft. Broken layer at 5500ft. Light Showers Rain. Temperature one three degrees Celsius. Dew point one zero degrees Celsius. Altimeter one zero zero seven",
+    "summary": "Winds SW-220 at 6kt, Vis 10km, Temp 13\u00b0C, Dew 10\u00b0C, Alt 1007 hPa, Light Showers Rain, Few clouds at 1500ft, Broken layer at 5500ft",
+    "translations": {
+        "altimeter": "1007 hPa (29.74 inHg)",
+        "clouds": "Few clouds at 1500ft, Broken layer at 5500ft - Reported AGL",
+        "dewpoint": "10\u00b0C (50\u00b0F)",
+        "remarks": {},
+        "temperature": "13\u00b0C (55\u00b0F)",
+        "visibility": "10km (6.2sm)",
+        "wind": "SW-220 at 6kt",
+        "wx_codes": "Light Showers Rain"
+    }
+}
