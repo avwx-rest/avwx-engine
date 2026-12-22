@@ -71,6 +71,20 @@ def test_no_clouds() -> None:
 
 
 @pytest.mark.parametrize(
+    ("clouds", "translation"),
+    [
+        (["OVC///"], "Overcast layer at unknown height"),
+        (["VV///"], "Vertical visibility up to unknown height"),
+        (["BKN///", "OVC///"], "Broken layer at unknown height, Overcast layer at unknown height"),
+    ],
+)
+def test_clouds_unknown_height(clouds: list[str], translation: str) -> None:
+    """Layers without a height should not be translated as a clear sky."""
+    cloud_objs = [core.make_cloud(cloud) for cloud in clouds]
+    assert translate.base.clouds(cloud_objs) == translation
+
+
+@pytest.mark.parametrize(
     ("codes", "translation"),
     [
         ([], ""),
