@@ -202,7 +202,12 @@ def clouds(values: list[Cloud] | None, unit: str = "ft") -> str:
         if cloud.modifier and cloud.modifier in CLOUD_TRANSLATIONS:
             cloud_str += f" ({CLOUD_TRANSLATIONS[cloud.modifier]})"
         ret.append(cloud_str.format(cloud.base * 100, unit))
-    return ", ".join(ret) + " - Reported AGL" if ret else "Sky clear"
+    if ret:
+        return ", ".join(ret) + " - Reported AGL"
+    if values:
+        # Layers without a height, like VV/// and OVC///, are not a clear sky
+        return ", ".join(CLOUD_TRANSLATIONS[cloud.type].format("unknown height", "") for cloud in values)
+    return "Sky clear"
 
 
 def wx_codes(codes: list[Code]) -> str:
